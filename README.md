@@ -39,5 +39,5 @@ Every menu item has a stable `id`, a numeric price and a `channel` (`store` by d
 
 ## Before going live
 
-- Add the real domain to the `og:image` tag, the JSON-LD `image`, and a canonical link in `index.html`. Social previews need full addresses.
+- When the site moves to its own domain, replace `https://openflowfun.github.io/pettah-street-cafe-and-dine/` everywhere in `index.html` (link previews, canonical link and JSON-LD).
 - Have the café confirm the prices marked "Ask in store" and the closing time.

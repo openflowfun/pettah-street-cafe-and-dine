@@ -432,6 +432,8 @@
   };
   once(".map", el => el.classList.add("on"));
   once(".quote", () => showQuote(0));
+  $(".foot__by").classList.add("is-waiting");
+  once(".foot__by", el => el.classList.remove("is-waiting"), "0px");
   once(".menu", () => preview(firstImg($(".menu__panel"))), "60% 0px 0px 0px");
 
   /* ---------- Opening: the logo draws itself, then becomes the window ---------- */

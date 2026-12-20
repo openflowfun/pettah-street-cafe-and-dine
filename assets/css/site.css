@@ -306,8 +306,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .foot__links a { display: inline-flex; min-height: 2.9rem; align-items: center; }
 .foot__base { margin-top: clamp(7rem, 24vw, 22rem); position: relative; z-index: 2; display: grid; justify-items: center; gap: .35rem; }
 /* Maker's credit: the plain green behind it keeps the moonstone lines off the wordmark */
-.foot__by { display: inline-flex; align-items: center; gap: .7rem; min-height: 3.2rem; padding: 0 1.8rem; text-decoration: none; background: radial-gradient(closest-side, var(--forest) 72%, transparent); }
-.foot__by img { width: 7.6rem; transition: clip-path 1.1s .15s var(--ease); clip-path: inset(0); }
+.foot__by { display: inline-flex; align-items: center; gap: .55rem; font-size: .9rem; min-height: 3.2rem; padding: 0 clamp(.6rem, 4vw, 1.8rem); white-space: nowrap; text-decoration: none; background: radial-gradient(closest-side, var(--forest) 72%, transparent); }
+.foot__by img { width: 5.8rem; transition: clip-path 1.1s .15s var(--ease); clip-path: inset(0); }
 .foot__by.is-waiting img { clip-path: inset(0 100% 0 0); }
 @media (hover: hover) { .foot__by span { text-decoration: underline transparent 1px; text-underline-offset: .2em; transition: text-decoration-color .3s; } .foot__by:hover span { text-decoration-color: currentColor; } }
 

@@ -373,7 +373,10 @@
   /* ---------- The loop ---------- */
   const live = $$("[data-scene]").map(el => ({ el, ...scenes[el.dataset.scene](el), p: -1, shown: null }));
   const marks = $$("[data-on]").filter(el => !el.classList.contains("mark"));
-  const mark = $(".mark");
+  const mark = $(".mark"), up = $(".up"), rail = $(".pace"), railFill = $("i", rail), railGem = $("b", rail);
+  // Where the side margin is narrower than the button, only offer it on the way back up
+  const tight = matchMedia("(max-width: 1279px)");
+  let pageEnd = 1, railH = 0, railP = -1;
   let bands = [], y = scrollY, target = scrollY, prev = scrollY, running = false;
 
   function measure() {
@@ -385,6 +388,7 @@
       const own = new DOMMatrix(getComputedStyle(d.el).transform);
       [d.top, d.h] = box(d.el); d.top -= own.m42; d.p = -1;
     });
+    pageEnd = Math.max(1, root.scrollHeight - vh); railH = rail.offsetHeight; railP = -1;
     bands = marks.map(el => [...box(el), el.dataset.on, !el.dataset.scene && el.id !== "menu"]);
     wake();
   }
@@ -406,6 +410,12 @@
     }
     const line = target + 44;
     for (const b of bands) if (line >= b[0] && line < b[0] + b[1]) { if (mark.dataset.on !== b[2]) mark.dataset.on = b[2]; if (!b[3] || target < prev) mark.classList.remove("away"); else if (target > prev) mark.classList.add("away"); break; }
+    const rp = clamp(y / pageEnd), mid = target + vh / 2;
+    if (rp !== railP) { railP = rp; railFill.style.transform = `scaleY(${rp.toFixed(4)})`; railGem.style.transform = `translateY(${(rp * railH).toFixed(1)}px)`; }
+    for (const b of bands) if (mid >= b[0] && mid < b[0] + b[1]) { if (rail.dataset.on !== b[2]) rail.dataset.on = b[2]; break; }
+    if (target < vh * .9) up.classList.remove("on");
+    else if (!tight.matches || target < prev || target > pageEnd - 60) up.classList.add("on");
+    else if (target > prev) up.classList.remove("on");
     prev = target;
 
     if (y !== target) requestAnimationFrame(frame); else running = false;
@@ -413,6 +423,12 @@
   function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
   addEventListener("scroll", wake, { passive: true });
+  $$('a[href="#top"]').forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); // keeps #top out of the address, which would skip the opening on the next visit
+    scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" });
+    $("main").focus({ preventScroll: true });
+  }));
   let lastW = innerWidth, t;
   addEventListener("resize", () => {
     // Phone address bars change the height constantly; only re-measure when it matters
@@ -443,7 +459,7 @@
   const deep = scrollY > vh || location.hash.length > 1;
   Promise.race([Promise.all([ready, wait(calm || deep ? 0 : 2350)]), wait(deep ? 300 : 4500)]).then(() => {
     root.classList.remove("is-loading");
-    root.classList.add("is-open");
+    root.classList.add("is-open"); rail.classList.add("on");
     heroVideo.play().catch(() => {});
     measure();
   });

@@ -83,6 +83,26 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .status[data-open="true"]::before { background: #7fd18b; }
 .dock .status { padding: 0 1rem 0 1.15rem; font-size: 1rem; }
 
+/* ---------- Scroll rail and back to top ---------- */
+.pace, .up { --w: 2.75rem; position: fixed; z-index: 39; }
+.pace { right: calc(max(.9rem, env(safe-area-inset-right)) + var(--w) / 2 - 1.5px); top: 50%; width: 3px; height: 44svh; margin-top: -22svh; border-radius: 3px; color: var(--copper); background: rgb(237 229 218 / .26); opacity: 0; pointer-events: none; transition: opacity .6s, background-color .45s, color .45s; }
+.pace.on { opacity: 1; }
+.pace[data-on="light"] { color: var(--copper-dark); background: rgb(30 31 26 / .17); }
+.pace i { position: absolute; inset: 0; border-radius: inherit; background: currentColor; transform: scaleY(0); transform-origin: top; will-change: transform; }
+.pace b { position: absolute; left: 50%; top: 0; width: 11px; height: 18px; margin: -9px 0 0 -5.5px; background: currentColor; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); will-change: transform; }
+.up { right: max(.9rem, env(safe-area-inset-right)); bottom: max(.9rem, env(safe-area-inset-bottom)); width: var(--w); height: 3.6rem; display: grid; place-items: center; border-radius: 99px; background: var(--ink); color: var(--cream); box-shadow: 0 0 0 1px rgb(237 229 218 / .2), 0 10px 34px rgb(18 42 30 / .34); opacity: 0; visibility: hidden; transform: translateY(1.2rem); transition: transform .6s var(--ease), opacity .35s, visibility 0s .35s, background-color .25s, color .25s; }
+.up.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.up svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
+@media (hover: hover) { .up:hover { background: var(--yolk); color: var(--ink); } .up:hover svg { transform: translateY(-3px); } }
+main:focus { outline: none; }
+@media (max-width: 1279px) { .pace { right: max(.9rem, env(safe-area-inset-right)); } }
+/* The dock fills the width of a phone: the rail moves into the margin and the button sits above the dock */
+@media (max-width: 560px) {
+  .pace { right: 7px; height: 38svh; margin-top: -21svh; }
+  .pace b { width: 9px; height: 15px; margin: -7.5px 0 0 -4.5px; }
+  .up { right: .8rem; bottom: calc(max(.9rem, env(safe-area-inset-bottom)) + 4.4rem); height: 3.4rem; }
+}
+
 /* ---------- Moonstone ---------- */
 .moonstone { position: absolute; left: 50%; aspect-ratio: 1; pointer-events: none; color: var(--copper); }
 .moonstone svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; will-change: transform; overflow: visible; }
